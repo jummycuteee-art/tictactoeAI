@@ -1,0 +1,119 @@
+:root {
+  --bg: #0d1117;
+  --board: #161b22;
+  --accent: #7c5cff;
+  --player: #22c55e;
+  --ai: #ef4444;
+  --text: #e6eef6;
+  --win: #facc15;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+}
+
+h1 {
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(124, 92, 255, 0.6);
+}
+
+#playerName {
+  color: var(--player);
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.difficulty {
+  margin-bottom: 15px;
+}
+
+select {
+  background: var(--board);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 8px;
+}
+
+.cell {
+  background: var(--board);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+.cell:hover:not(.taken) {
+  background: rgba(124, 92, 255, 0.15);
+}
+
+.cell.taken {
+  cursor: not-allowed;
+}
+
+.cell.win {
+  background: var(--win);
+  color: black !important;
+  animation: blink 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes blink {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+#message {
+  margin-top: 16px;
+  font-size: 1.2rem;
+  color: var(--accent);
+  min-height: 28px;
+}
+
+.btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+button {
+  background: var(--accent);
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #9a84ff;
+}
+
+@media (max-width: 500px) {
+  .board {
+    grid-template-columns: repeat(3, 80px);
+    grid-template-rows: repeat(3, 80px);
+  }
+  .cell { font-size: 2rem; }
+}

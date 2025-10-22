@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe AI Nhiều Cấp Độ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>AI Tic Tac Toe 🎮</h1>
+
+  <div id="playerName"></div>
+
+  <div class="difficulty">
+    <label for="difficulty">🎚️ Chọn độ khó:</label>
+    <select id="difficulty">
+      <option value="easy">🟢 Dễ</option>
+      <option value="medium">🟡 Trung bình</option>
+      <option value="hard" selected>🔴 Siêu khó</option>
+    </select>
+  </div>
+
+  <div class="board" id="board"></div>
+  <div id="message"></div>
+
+  <div class="btns">
+    <button id="resetBtn">🔄 Chơi lại</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
